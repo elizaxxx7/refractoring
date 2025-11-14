@@ -1,3 +1,6 @@
+9fcd445 Task 1.2: update git log snapshot
+60703bc Task 1.1: fix CheckStyle issues (follow-up)
+bb4c53d Task 2.4: update log
 c8c34b3 Task 2.4:split loops and replace temps with getTotalAmount/getTotalVolumeCredits
 3128864 Task 2.3: update log
 e12fcad Task 2.3: remove frmt and add usd() helper
