@@ -1,3 +1,5 @@
+c8c34b3 Task 2.4:split loops and replace temps with getTotalAmount/getTotalVolumeCredits
+3128864 Task 2.3: update log
 e12fcad Task 2.3: remove frmt and add usd() helper
 2e73962 Task 2.2: update log
 f513bc8 Task 2.2: extract getVolumeCredits helper
