@@ -50,22 +50,20 @@ public class StatementPrinter {
         final StringBuilder result =
                 new StringBuilder("Statement for " + invoice.getCustomer() + System.lineSeparator());
 
-        final NumberFormat frmt = NumberFormat.getCurrencyInstance(Locale.US);
-
         for (Performance p : invoice.getPerformances()) {
             volumeCredits += getVolumeCredits(p);
 
             result.append(String.format(
                     "  %s: %s (%s seats)%n",
                     getPlay(p).getName(),
-                    frmt.format(getAmount(p) / PERCENTAGE),
+                    usd(getAmount(p)),
                     p.getAudience()
             ));
 
             totalAmount += getAmount(p);
         }
 
-        result.append(String.format("Amount owed is %s%n", frmt.format(totalAmount / PERCENTAGE)));
+        result.append(String.format("Amount owed is %s%n", usd(totalAmount)));
         result.append(String.format("You earned %s credits%n", volumeCredits));
         return result.toString();
     }
@@ -113,6 +111,17 @@ public class StatementPrinter {
             result += performance.getAudience() / Constants.COMEDY_EXTRA_VOLUME_FACTOR;
         }
         return result;
+    }
+
+    /**
+     * Converts an integer amount (in cents) to a formatted USD currency string.
+     *
+     * @param amount the amount in cents
+     * @return the formatted US dollar amount string
+     */
+    private String usd(int amount) {
+        return NumberFormat.getCurrencyInstance(Locale.US)
+                .format(amount / (double) PERCENTAGE);
     }
 }
 
