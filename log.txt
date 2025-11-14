@@ -1,3 +1,5 @@
+e12fcad Task 2.3: remove frmt and add usd() helper
+2e73962 Task 2.2: update log
 f513bc8 Task 2.2: extract getVolumeCredits helper
 6770d68 Task 2.1: extract getAmount, add getPlay, remove play param, inline locals; update log.txt
 775d1e6 Initial commit
